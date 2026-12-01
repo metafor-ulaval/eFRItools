@@ -32,7 +32,7 @@ mutate_disturbance <- function(x,
   significant <- !is.na(proportion) & proportion >= threshold
   column[!significant] <- NA
   proportion[!significant] <- NA
-  name <- colnames(x_col)[column]
+  name <- as.character(colnames(x_col))[column] # as.character : NA for every polygon when there is no disturbance column
 
   x_disturbance <- data.frame(YRDEP = as.numeric(gsub("\\D", "", name)),
                               DEPTYPE = sub("_?[0-9]+.*", "", name),
